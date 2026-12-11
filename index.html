@@ -176,18 +176,37 @@
       background: var(--surface); border-radius: 999px; padding: 3px 11px;
     }
 
-    /* Projects placeholder */
-    .proj-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 14px; }
-    .proj {
-      border: 1.5px dashed var(--sage); border-radius: 14px;
-      min-height: 150px; padding: 18px;
-      display: flex; flex-direction: column; justify-content: space-between;
+    /* Projects */
+    .projects { display: grid; gap: 16px; }
+    .pcard {
+      display: block; text-decoration: none; color: inherit;
+      background: var(--surface); border: 1px solid var(--line);
+      border-radius: 16px; padding: 24px 26px;
+      transition: border-color .2s, transform .2s, box-shadow .2s;
+    }
+    .pcard:hover { border-color: var(--sage); transform: translateY(-2px); box-shadow: 0 10px 24px -18px rgba(30,74,52,.45); }
+    .pcard .meta { font-family: var(--mono); font-size: 11.5px; letter-spacing: 1.1px; text-transform: uppercase; color: var(--forest-2); }
+    .pcard h3 { font-family: var(--serif); font-weight: 500; font-size: 22px; letter-spacing: -0.3px; margin: 6px 0 8px; }
+    .pcard p { margin: 0 0 12px; color: var(--muted); font-size: 15px; }
+    .pcard .result {
+      display: flex; gap: 14px; align-items: baseline;
+      background: var(--mint); border-radius: 10px; padding: 12px 14px; margin: 4px 0 14px;
+    }
+    .pcard .result .num { font-family: var(--serif); font-size: 28px; color: var(--forest); line-height: 1; white-space: nowrap; }
+    .pcard .result .txt { font-size: 14px; color: var(--ink); }
+    .pcard .mypart { font-size: 14px; color: var(--ink); margin-bottom: 14px; }
+    .pcard .mypart b { font-weight: 600; }
+    .pcard .foot { display: flex; justify-content: space-between; align-items: center; gap: 12px; flex-wrap: wrap; }
+    .pcard .tags { margin-top: 0; }
+    .pcard .go { font-family: var(--mono); font-size: 12px; color: var(--forest); white-space: nowrap; }
+    .pcard:hover .go .arrow { transform: translateX(3px); }
+    .pcard .go .arrow { display: inline-block; transition: transform .2s; }
+    .proj-next {
+      border: 1.5px dashed var(--sage); border-radius: 16px; padding: 18px 26px;
+      color: var(--muted); font-size: 15px;
       background: repeating-linear-gradient(135deg, transparent 0 10px, rgba(159,191,152,0.10) 10px 11px);
     }
-    .proj .n { font-family: var(--mono); font-size: 12px; color: var(--sage); }
-    .proj .bar { height: 8px; border-radius: 4px; background: var(--mint); margin-top: 8px; }
-    .proj .bar.short { width: 60%; }
-    .proj-note { margin: 18px 0 0; color: var(--muted); font-size: 15px; }
+    .proj-next .meta { font-family: var(--mono); font-size: 11.5px; letter-spacing: 1.1px; text-transform: uppercase; color: var(--sage); display: block; margin-bottom: 4px; }
 
     /* Contact */
     .contact-card {
@@ -219,8 +238,8 @@
       section.block { grid-template-columns: 1fr; gap: 20px; padding: 56px 0; }
       .sec-head { position: static; }
       .facts { grid-template-columns: 1fr; }
-      .proj-grid { grid-template-columns: 1fr; }
-      .proj { min-height: 96px; }
+      .pcard { padding: 20px; }
+      .pcard .result { flex-direction: column; gap: 6px; }
       .contact-card { padding: 32px 26px; }
     }
     @media (prefers-reduced-motion: reduce) {
@@ -310,13 +329,39 @@
       <div class="sec-num">03</div>
       <h2>Projects</h2>
     </div>
-    <div>
-      <div class="proj-grid" aria-hidden="true">
-        <div class="proj"><span class="n">— 01</span><div><div class="bar"></div><div class="bar short"></div></div></div>
-        <div class="proj"><span class="n">— 02</span><div><div class="bar"></div><div class="bar short"></div></div></div>
-        <div class="proj"><span class="n">— 03</span><div><div class="bar"></div><div class="bar short"></div></div></div>
+    <div class="projects">
+
+      <a class="pcard" href="https://github.com/cudapuca0/fraud-job-postings-detection" target="_blank" rel="noopener">
+        <span class="meta">Text analytics · McGill MMA · Team of 5</span>
+        <h3>Detecting Fraudulent Job Postings</h3>
+        <p>Job platforms get more postings than moderators can check. We built a fraud-risk score from posting text and metadata so moderators review the riskiest postings first.</p>
+        <div class="result"><span class="num">66.5%</span><span class="txt">of fraud caught by reviewing only the top 5% riskiest postings, tested on scam operations the model had never seen</span></div>
+        <div class="foot">
+          <div class="tags">
+            <span class="tag">Python</span><span class="tag">scikit-learn</span><span class="tag">TF-IDF / NLP</span><span class="tag">Topic modeling</span><span class="tag">Network analysis</span>
+          </div>
+          <span class="go">View on GitHub <span class="arrow">→</span></span>
+        </div>
+      </a>
+
+      <a class="pcard" href="https://github.com/astridphilippet/insy684-final-project" target="_blank" rel="noopener">
+        <span class="meta">MLOps · INSY 684 · Team of 7</span>
+        <h3>Montréal Crime Count Prediction</h3>
+        <p>An end-to-end system that predicts daily reported crimes in Montréal from the city's open data, with automated training, a prediction API and live monitoring.</p>
+        <p class="mypart"><b>My part:</b> data validation and preprocessing, a traffic simulator, logging every prediction to PostgreSQL, and the drift-monitoring job that triggers automatic retraining, with tests for each.</p>
+        <div class="foot">
+          <div class="tags">
+            <span class="tag">Python</span><span class="tag">pandas</span><span class="tag">PostgreSQL</span><span class="tag">Evidently</span><span class="tag">Docker</span><span class="tag">MLflow</span><span class="tag">pytest</span>
+          </div>
+          <span class="go">View on GitHub <span class="arrow">→</span></span>
+        </div>
+      </a>
+
+      <div class="proj-next">
+        <span class="meta">Next</span>
+        Marketing analytics case studies (customer retention, a Tableau dashboard and a marketing mix model) are in progress.
       </div>
-      <p class="proj-note">Project case studies are on their way — check back soon.</p>
+
     </div>
   </section>
 
